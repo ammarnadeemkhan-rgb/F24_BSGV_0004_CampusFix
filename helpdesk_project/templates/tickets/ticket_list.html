@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Tickets - CampusFix{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Tickets</h1>
+{% if tickets %}
+  <div class="list-group">
+    {% for ticket in tickets %}
+      <a class="list-group-item list-group-item-action" href="{% url 'ticket_detail' ticket.pk %}">
+        <div class="d-flex justify-content-between">
+          <strong>{{ ticket.title }}</strong>
+          <span class="badge bg-secondary">{{ ticket.priority }}</span>
+        </div>
+        <small class="text-muted">
+          {{ ticket.category.name }} · {{ ticket.reporter.username }} · {{ ticket.created_at|date:"d M Y" }}
+        </small>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No tickets yet.</p>
+{% endif %}
+{% endblock %}
